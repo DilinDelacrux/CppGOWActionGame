@@ -47,6 +47,10 @@
 		{
 			"Name": "Monolith",
 			"Enabled": true
+		},
+		{
+			"Name": "LDCommonUI",
+			"Enabled": true
 		}
 	]
 }

@@ -17,7 +17,7 @@ class SMenuAnchor;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUIv3DropdownSelectionChanged, int32, Index, FText, Label);
 
 UCLASS(Blueprintable, meta = (DisplayName = "UIv3 Scroll Dropdown"))
-class LDCOMMONUI_API UUIv3ScrollDropdown : public UUserWidget
+class UIV3_API UUIv3ScrollDropdown : public UUserWidget
 {
 	GENERATED_BODY()
 

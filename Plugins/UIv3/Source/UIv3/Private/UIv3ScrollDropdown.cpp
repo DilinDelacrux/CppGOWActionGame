@@ -213,21 +213,21 @@ UUIv3ScrollDropdown::UUIv3ScrollDropdown(
     const FObjectInitializer &ObjectInitializer)
     : Super(ObjectInitializer) {
   static ConstructorHelpers::FObjectFinder<UTexture2D> Trigger(
-      TEXT("/LDCommonUI/Resource/UIv3/Dropdowns/Triggers/"
+      TEXT("/UIv3/Resource/UIv3/Dropdowns/Triggers/"
            "T_UI3_Dropdown_Trigger_Centered"));
   static ConstructorHelpers::FObjectFinder<UTexture2D> ArrowNormal(TEXT(
-      "/LDCommonUI/Resource/UIv3/Dropdowns/Arrows/T_UI3_Dropdown_ArrowDown_Normal"));
+      "/UIv3/Resource/UIv3/Dropdowns/Arrows/T_UI3_Dropdown_ArrowDown_Normal"));
   static ConstructorHelpers::FObjectFinder<UTexture2D> ArrowHovered(
-      TEXT("/LDCommonUI/Resource/UIv3/Dropdowns/Arrows/T_UI3_Dropdown_ArrowDown"));
+      TEXT("/UIv3/Resource/UIv3/Dropdowns/Arrows/T_UI3_Dropdown_ArrowDown"));
   static ConstructorHelpers::FObjectFinder<UTexture2D> ArrowActive(
-      TEXT("/LDCommonUI/Resource/UIv3/Dropdowns/Arrows/T_UI3_Dropdown_ArrowUp"));
+      TEXT("/UIv3/Resource/UIv3/Dropdowns/Arrows/T_UI3_Dropdown_ArrowUp"));
   static ConstructorHelpers::FObjectFinder<UTexture2D> Panel(TEXT(
-      "/LDCommonUI/Resource/UIv3/Dropdowns/Panels/T_UI3_Dropdown_Menu_Centered"));
+      "/UIv3/Resource/UIv3/Dropdowns/Panels/T_UI3_Dropdown_Menu_Centered"));
   static ConstructorHelpers::FObjectFinder<UTexture2D> Active(
-      TEXT("/LDCommonUI/Resource/UIv3/Dropdowns/Selection/"
+      TEXT("/UIv3/Resource/UIv3/Dropdowns/Selection/"
            "T_UI3_Dropdown_Item_Centered_Selected"));
   static ConstructorHelpers::FObjectFinder<UTexture2D> Track(
-      TEXT("/LDCommonUI/Resource/UIv3/Scrollbar/Track/T_UI3_ScrollBar_Track_A"));
+      TEXT("/UIv3/Resource/UIv3/Scrollbar/Track/T_UI3_ScrollBar_Track_A"));
   SetTextureBrush(TriggerBrush, Trigger.Object, FVector2D(154, 26),
                   FMargin(0.08f, 0.25f));
   SetTextureBrush(ArrowBrush, ArrowNormal.Object, FVector2D(30, 30),

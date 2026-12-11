@@ -104,5 +104,5 @@ void UUIv3TextBlock::ApplyFontOverrides()
 
 bool UUIv3TextBlock::IsPCPlatform() const
 {
-	return ULDPlatformAdaptionLibrary::IsPCPlatform();
+	return UUIv3PlatformAdaptionLibrary::IsPCPlatform();
 }

@@ -121,7 +121,7 @@ private:
  * 维护导航行为时可运行原生测试 T6.UI.V3.RootNavigation，并在 PIE 验收真实输入与移动锁。
  */
 UCLASS(BlueprintType)
-class LDCOMMONUI_API UUIv3ManagerSubsystem : public ULocalPlayerSubsystem
+class UIV3_API UUIv3ManagerSubsystem : public ULocalPlayerSubsystem
 {
 	GENERATED_BODY()
 

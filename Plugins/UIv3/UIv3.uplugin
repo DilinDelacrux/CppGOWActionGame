@@ -2,7 +2,7 @@
 	"FileVersion": 3,
 	"Version": 1,
 	"VersionName": "1.0.0",
-	"FriendlyName": "LDCommonUI",
+	"FriendlyName": "UIv3",
 	"Description": "Reusable UIv3 CommonUI widgets, styles, root layer manager, and editor platform preview adaption.",
 	"Category": "UI",
 	"CreatedBy": "LD",
@@ -16,7 +16,7 @@
 	"Installed": false,
 	"Modules": [
 		{
-			"Name": "LDCommonUI",
+			"Name": "UIv3",
 			"Type": "Runtime",
 			"LoadingPhase": "Default"
 		}

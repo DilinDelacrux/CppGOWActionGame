@@ -10,7 +10,7 @@ class SScrollBar;
 
 /** ScrollBox whose scrollbar floats inside an overlay without pushing sibling or child layout. */
 UCLASS(meta = (DisplayName = "UIv3 Overlay Scroll Box"))
-class LDCOMMONUI_API UUIv3OverlayScrollBox : public UScrollBox
+class UIV3_API UUIv3OverlayScrollBox : public UScrollBox
 {
 	GENERATED_BODY()
 

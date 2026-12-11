@@ -14,7 +14,7 @@ class UUIv3RedDotInterface : public UInterface
  * UIv3 红点宿主接口：由需要显示红点的控件（按钮、页签、图标等）实现。
  * 驱动方只通过该接口下发数量，无需关心宿主控件的具体类型。
  */
-class LDCOMMONUI_API IUIv3RedDotInterface
+class UIV3_API IUIv3RedDotInterface
 {
 	GENERATED_BODY()
 
@@ -34,7 +34,7 @@ class UUIv3OpenParamInterface : public UInterface
  * UIv3 页面/弹窗打开参数接口：由需要接收启动参数（如默认子页签 ID）的 Page 或 Modal 实现。
  * 管理器会在实例化后、入栈/激活（OnActivated）前及栈顶同类复用时调用 SetOpenParam。
  */
-class LDCOMMONUI_API IUIv3OpenParamInterface
+class UIV3_API IUIv3OpenParamInterface
 {
 	GENERATED_BODY()
 

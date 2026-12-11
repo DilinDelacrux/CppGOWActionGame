@@ -49,7 +49,7 @@
 			"Enabled": true
 		},
 		{
-			"Name": "LDCommonUI",
+			"Name": "UIv3",
 			"Enabled": true
 		}
 	]

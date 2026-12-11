@@ -13,7 +13,7 @@ enum class EUIv3DropdownAlignment : uint8
 };
 
 UCLASS(meta = (DisplayName = "UIv3 Dropdown"))
-class LDCOMMONUI_API UUIv3Dropdown : public UComboBoxString
+class UIV3_API UUIv3Dropdown : public UComboBoxString
 {
 	GENERATED_BODY()
 

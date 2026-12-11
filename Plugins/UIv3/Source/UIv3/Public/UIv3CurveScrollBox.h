@@ -13,7 +13,7 @@ enum class EUIv3ScrollCurve : uint8
 
 /** Vertical ScrollBox whose children follow a curve across the viewport. */
 UCLASS(meta = (DisplayName = "UIv3 Curve Scroll Box"))
-class LDCOMMONUI_API UUIv3CurveScrollBox : public UScrollBox
+class UIV3_API UUIv3CurveScrollBox : public UScrollBox
 {
 	GENERATED_BODY()
 

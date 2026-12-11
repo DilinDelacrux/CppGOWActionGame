@@ -1,8 +1,8 @@
 using UnrealBuildTool;
 
-public class LDCommonUI : ModuleRules
+public class UIv3 : ModuleRules
 {
-	public LDCommonUI(ReadOnlyTargetRules Target) : base(Target)
+	public UIv3(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 

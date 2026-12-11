@@ -8,7 +8,7 @@ class FSlateStyleSet;
 class FMenuBuilder;
 #endif
 
-class FLDCommonUIModule : public IModuleInterface
+class FUIv3Module : public IModuleInterface
 {
 public:
 	virtual void StartupModule() override;

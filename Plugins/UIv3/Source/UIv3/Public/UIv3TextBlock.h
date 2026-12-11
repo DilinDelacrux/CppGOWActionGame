@@ -6,7 +6,7 @@
 #include "UIv3TextBlock.generated.h"
 
 UCLASS(HideCategories = (Mobile), meta = (DisplayName = "UIv3 TextBlock"))
-class LDCOMMONUI_API UUIv3TextBlock : public UCommonTextBlock
+class UIV3_API UUIv3TextBlock : public UCommonTextBlock
 {
 	GENERATED_BODY()
 

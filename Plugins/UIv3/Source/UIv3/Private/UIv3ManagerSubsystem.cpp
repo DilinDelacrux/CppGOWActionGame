@@ -16,8 +16,8 @@ DEFINE_LOG_CATEGORY_STATIC(LogUIv3, Log, All);
 
 namespace
 {
-constexpr const TCHAR* PageBackdropClassPath = TEXT("/LDCommonUI/BP/Backdrop/WBP_UIv3_PageBackdrop.WBP_UIv3_PageBackdrop_C");
-constexpr const TCHAR* ModalBackdropClassPath = TEXT("/LDCommonUI/BP/Backdrop/WBP_UIv3_ModalBackdrop.WBP_UIv3_ModalBackdrop_C");
+constexpr const TCHAR* PageBackdropClassPath = TEXT("/UIv3/BP/Backdrop/WBP_UIv3_PageBackdrop.WBP_UIv3_PageBackdrop_C");
+constexpr const TCHAR* ModalBackdropClassPath = TEXT("/UIv3/BP/Backdrop/WBP_UIv3_ModalBackdrop.WBP_UIv3_ModalBackdrop_C");
 
 FString DescribeClass(const UClass* WidgetClass)
 {
@@ -790,7 +790,7 @@ void UUIv3ManagerSubsystem::SetMoveInputBlocked(bool bBlocked)
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
 
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUIv3RootNavigationTest, "LDCommonUI.UIv3.RootNavigation",
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FUIv3RootNavigationTest, "UIv3.RootNavigation",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
 bool FUIv3RootNavigationTest::RunTest(const FString& Parameters)

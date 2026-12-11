@@ -193,7 +193,10 @@ Plugins/UIv3/
 
 - **通用控件（`/UIv3/BP/`）**
   - **打底背景**：`Backdrop/WBP_UIv3_PageBackdrop`、`Backdrop/WBP_UIv3_ModalBackdrop`
-  - **按钮**：`Buttons/CommomButtonBase`、`Buttons/WBP_UIv3_Button`（封装冷却防连点 `bEnableClickEventCD`、红点接口 `IUIv3RedDotInterface`、PC 字号覆盖、竖排文字、尺寸覆盖）、`Buttons/WB_UIv3_IconButton`
+  - **按钮**：
+    - `Buttons/CommomButtonBase`
+    - `Buttons/WBP_UIv3_Button`：通用带文本按钮（封装冷却防连点 `bEnableClickEventCD`、红点接口 `IUIv3RedDotInterface`、PC 字号覆盖、竖排文字、尺寸覆盖），配合 `_Styles/Buttons/` 下的通用尺寸样式（如 `CBS_UIv3_BTN_100x28`、`84x24`、`148x28`、`Reward`、`Discount` 等）使用。**注意**：运行时禁用请调用其 `SetButtonEnabled(false)`（仅禁用内部 `WBP_UIv3_CommonButton` 以触发 `DisabledTextStyle` 切换，同时避免兄弟节点 `Text` 被 Slate 额外叠加 `DisabledEffect` 变灰），不要对外层或父容器直接调用 `SetIsEnabled(false)`。
+    - `Buttons/WB_UIv3_IconButton`：纯图标点击按钮（直接配置 `Normal Base` / `Normal Hovered` / `Normal Pressed` 与可选尺寸覆盖）。**约定**：关闭（`Dialog_Shell` / `Template_Page`）、教程（`Template_Page`）、加减步进（`Plus`/`Minus`）等纯图标功能按钮不再单独制作 `CommonButtonStyle`，统一使用 `WB_UIv3_IconButton`。
   - **页签**：`Tabs/CommonTabListWidgetBase`、`Tabs/WBP_UIv3_Tab`、`Tabs/WBP_UIv3_TabEntry`、`Tabs/WBP_UIv3_TabEntry_HUD`
   - **弹窗与容器**：`Dialog/E_UIv3_DialogSize`、`Dialog/WBP_UIv3_Dialog_Shell`、`Dialog/WBP_UIv3_Dialog_Small`
   - **选择与滑块**：`Selection/WBP_UIv3_Selection`（可切换选中态 + 红点接口）、`Selection/WBP_UIv3_OptionGroup`（基于 `UCommonButtonGroupBase` 的单选组）、`Slider/WBP_UIv3_Slider`
@@ -213,3 +216,33 @@ Plugins/UIv3/
 1. 在项目 `.uproject`（[CppGOWActionGame.uproject](file:///E:/_UE_Ref/CppGOWActionGame/CppGOWActionGame.uproject)）中启用 `CommonUI` 与 `UIv3` 插件。
 2. 在 [Config/DefaultEngine.ini](file:///E:/_UE_Ref/CppGOWActionGame/Config/DefaultEngine.ini#L97-L131) 的 `[CoreRedirects]` 中已配置从原 `/Script/t6.*`、`/Script/LDCommonUI.*` 以及 `/Game/...`、`/LDCommonUI/...` 到 `/Script/UIv3.*` 与 `/UIv3/...` 的完整类、枚举、结构体与包路径重定向，确保既有蓝图资产可直接加载。
 3. 如业务 C++ 模块需要直接继承或引用插件中的类，请在对应 `.Build.cs` 中添加 `"UIv3"` 依赖；蓝图和 Puerts 脚本可直接通过反射访问已标记 `UIV3_API` / `UCLASS` 的接口与控件。
+
+---
+
+## 7. 待办事项（缺失高频组件与补全项）
+
+### P0 — 框架配套“有壳无肉”高频核心
+
+- [ ] **通用二次确认弹窗（`WBP_UIv3_ConfirmDialog`）**：目前仅有 `WBP_UIv3_Dialog_Shell`（底图 + 关闭按钮 + 空 `NamedSlot_Layout`）与 `WBP_UIv3_Dialog_Small`（外壳 + 未使用变量 `ConfirmController`），需补充标题、正文、单/双按钮（确认/取消）及回调 / 自动 `CloseWidget` 封装。
+- [ ] **正式全局 Toast 与 Blocking 等待遮罩**：`UUIv3ManagerSubsystem` 已提供 `ShowToast`（带 `ToastPool` 对象池复用）和 `ShowBlocking`，但 `/UIv3/BP/` 下暂无正式控件，仅 `/UIv3/Examples/UIv3Manager/` 有 `WBP_UIv3_Example_Toast` 与 `WBP_UIv3_Example_Blocking`；需补齐带 `Construct` 状态重置、淡入淡出及自动 `HideToast(Self)` 回收的通用 Toast，以及带旋转动画、提示文案与超时保护的通用 Blocking 遮罩。
+
+### P1 — 高频表单与通用交互组件
+
+- [ ] **数字步进器（Stepper：`[-] 数值 [+]`）**：`Plus`/`Minus` 已拆成 `WB_UIv3_IconButton`，需组合成支持 `Min`/`Max`/`Step`、边界自动禁用的数量步进控件。
+- [ ] **开关切换（Toggle Switch）与带文案选择框**：`WBP_UIv3_Selection` 目前仅纯勾选图标，需补充设置页常用的 On/Off 滑动开关及带标题/描述文本的 Checkbox/Radio 封装。
+- [ ] **虚拟化列表容器（`CommonListView` / `CommonTileView` 封装）**：当前仅有全量实例化的 `UUIv3OverlayScrollBox` / `UUIv3CurveScrollBox`，需补充大列表（背包/任务/邮件/好友）虚拟化列表容器与基础 Item 模板。
+- [ ] **独立通用进度条（ProgressBar）**：当前仅 `WBP_UIv3_Slider` 内嵌滑轨条，需补充独立进度条组件（平滑插值、缓冲条、数值/百分比文本）。
+
+### P2 — 游戏业务高频功能组件
+
+- [ ] **通用物品/奖励格子（Item Slot）**：支持图标、品质框、数量角标、选中态、已领取/锁定遮罩、红点（接入 `IUIv3RedDotInterface`）。
+- [ ] **通用悬浮提示（Tooltip）**：悬停/点击信息气泡，支持视口边缘防裁切定位。
+- [ ] **独立红点角标（`WBP_UIv3_RedDot`）**：目前各控件各自用纯色 `Image`（`I_RedDot`）仅支持亮/灭，需补充数字角标（`9`/`99+`）与 `New` 标记封装。
+- [ ] **底部按键提示栏（`CommonBoundActionBar` / Key Prompt）**：动作游戏键鼠/手柄提示与输入图标表封装（`WBP_UIv3_TabEntry` 编译日志亦提示可选绑定 `InputActionWidget`）。
+- [ ] **页面顶栏资源栏 / 数值滚动（Resource Bar / Numeric Text）**：货币/体力展示与跳转 `+` 号（可结合 `WBP_UIv3_Template_Page` 预留右侧插槽）。
+
+### 现有组件小补全
+
+- [ ] **`WBP_UIv3_InputBox`**：补充一键清空按钮（`×`）、字数上限计数与密文模式。
+- [ ] **`WBP_UIv3_Slider`**：补充右侧当前数值文本显示。
+
